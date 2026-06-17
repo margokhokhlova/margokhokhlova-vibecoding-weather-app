@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paris Weather Cat - Purr-fect Real-time Weather</title>
+    <meta name="description" content="A beautiful, real-time weather application for Paris featuring custom illustrations, weather statistics, and an interactive cat paw refresh button.">
+    <!-- Google Fonts: Outfit for sleek text, Comfortaa for cozy headers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="weather-clear-day">
+    <div class="app-container">
+        <!-- Main Weather Card -->
+        <main class="weather-card" id="weather-card-container">
+            <!-- Header Section -->
+            <header class="card-header">
+                <h1 id="city-title">Paris Weather</h1>
+                <p class="date-time" id="current-date-time">Loading date...</p>
+            </header>
+
+            <!-- Weather Visual illustration -->
+            <section class="weather-visual">
+                <div class="image-wrapper">
+                    <img id="weather-illustration" src="/static/images/sunny.jpg" alt="Paris Weather Illustration" class="fade-in">
+                    <div class="weather-badge" id="weather-badge-icon">☀️</div>
+                </div>
+            </section>
+
+            <!-- Cat's Wisdom Speech Bubble -->
+            <section class="wisdom-section" id="wisdom-container">
+                <div class="wisdom-bubble">
+                    <div class="wisdom-bubble-tail"></div>
+                    <p class="wisdom-quote" id="wisdom-quote">"Tap the cat paw below to receive my daily wisdom!"</p>
+                    <cite class="wisdom-author" id="wisdom-author">— Le Chat</cite>
+                </div>
+            </section>
+
+            <!-- Weather Stats & Numbers -->
+            <section class="weather-stats">
+                <!-- Large Temperature Display -->
+                <div class="temp-primary-container">
+                    <span class="temp-value" id="temp-value">--</span><span class="temp-unit">°C</span>
+                    <p class="weather-desc" id="weather-desc">Fetching details...</p>
+                </div>
+
+                <!-- Detail Grid -->
+                <div class="stats-grid">
+                    <div class="stat-item" id="stat-feels-like">
+                        <span class="stat-label">Feels Like</span>
+                        <span class="stat-value" id="feels-like-val">--°C</span>
+                    </div>
+                    <div class="stat-item" id="stat-humidity">
+                        <span class="stat-label">Humidity</span>
+                        <span class="stat-value" id="humidity-val">--%</span>
+                    </div>
+                    <div class="stat-item" id="stat-wind">
+                        <span class="stat-label">Wind Speed</span>
+                        <span class="stat-value" id="wind-val">-- km/h</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Refresh Section with Cat Paw Button -->
+            <footer class="card-footer">
+                <button class="paw-refresh-btn" id="paw-refresh-btn" aria-label="Get Wisdom Advice" title="Tap for wisdom!">
+                    <svg viewBox="0 0 100 100" class="paw-svg" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Left Toe -->
+                        <circle class="paw-toe" cx="25" cy="40" r="10" />
+                        <!-- Middle-Left Toe -->
+                        <circle class="paw-toe" cx="41" cy="25" r="11" />
+                        <!-- Middle-Right Toe -->
+                        <circle class="paw-toe" cx="59" cy="25" r="11" />
+                        <!-- Right Toe -->
+                        <circle class="paw-toe" cx="75" cy="40" r="10" />
+                        <!-- Carpal Pad (Big Main Pad) -->
+                        <path class="paw-pad" d="M42 43 C32 45, 27 57, 34 68 C40 76, 45 77, 50 77 C55 77, 60 76, 66 68 C73 57, 68 45, 58 43 C54 42, 46 42, 42 43 Z" />
+                    </svg>
+                </button>
+                <p class="refresh-hint">Tap paw for daily wisdom</p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
